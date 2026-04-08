@@ -1,17 +1,22 @@
 import { Link } from 'expo-router';
-import { StyleSheet } from 'react-native';
-
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
+import { useContext } from 'react';
+import { StyleSheet, Text, View } from 'react-native';
+import { ThemeContext } from './context/ThemeContext';
 
 export default function ModalScreen() {
+  const { darkMode } = useContext(ThemeContext);
+
+  const bg = darkMode ? '#121212' : '#fff';
+  const text = darkMode ? '#fff' : '#000';
+
   return (
-    <ThemedView style={styles.container}>
-      <ThemedText type="title">This is a modal</ThemedText>
-      <Link href="/" dismissTo style={styles.link}>
-        <ThemedText type="link">Go to home screen</ThemedText>
+    <View style={[styles.container, { backgroundColor: bg }]}>
+      <Text style={[styles.title, { color: text }]}>This is a modal</Text>
+
+      <Link href="/(tabs)" dismissTo style={styles.link}>
+        <Text style={{ color: '#22c55e', fontWeight: '700' }}>Go to Home</Text>
       </Link>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -22,8 +27,12 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     padding: 20,
   },
+  title: {
+    fontSize: 20,
+    fontWeight: 'bold',
+  },
   link: {
     marginTop: 15,
-    paddingVertical: 15,
   },
 });
+
